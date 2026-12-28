@@ -1,0 +1,24 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const KEY='nikto_mobile_v1';
+const fresh=()=>({name:'بازیکن',uid:'NK-'+Math.random().toString(10).slice(2,8),balance:500,gems:0,requests:[],transactions:[]});
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){state=fresh()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function date(){return new Date().toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'})}
+function page(id){$$('.page').forEach(p=>p.classList.toggle('show',p.id===id));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('.drawer').classList.remove('open');$('#scrim').classList.remove('show');window.scrollTo(0,0);render()}
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+$('#menuBtn').onclick=()=>{$('.drawer').classList.add('open');$('#scrim').classList.add('show')};$('#closeDrawer').onclick=$('#scrim').onclick=()=>{$('.drawer').classList.remove('open');$('#scrim').classList.remove('show')};
+$('#profileBtn').onclick=()=>page('profile');$('#playBtn').onclick=()=>alert('اتصال به سرور بازی در این نسخه هنوز راه‌اندازی نشده است.');
+function addTx(title,amount,type='credit'){state.transactions.unshift({id:'TX-'+Date.now(),title,amount,type,date:date()});}
+function requestRecharge(amount){if(!Number.isInteger(amount)||amount<1||amount>100000){$('#walletMessage').textContent='مبلغ معتبر بین ۱ تا ۱۰۰٬۰۰۰ سکه وارد کن.';return}const id='NKR-'+Date.now().toString().slice(-8);state.requests.unshift({id,amount,status:'pending',date:date()});addTx('درخواست شارژ ثبت شد',amount,'pending');save();$('#walletMessage').textContent='درخواست آزمایشی '+id+' ثبت شد.';$('#customAmount').value='';render()}
+$$('[data-amount]').forEach(b=>b.onclick=()=>{$$('#amount-grid button')});$$('[data-amount]').forEach(b=>b.addEventListener('click',()=>{ $$('#amount-grid button');$('#customAmount').value=b.dataset.amount;$$('[data-amount]').forEach(x=>x.classList.toggle('selected',x===b));}));
+$('#requestBtn').onclick=()=>requestRecharge(Number($('#customAmount').value));
+$('#saveName').onclick=()=>{const v=$('#nameInput').value.trim();if(!v){$('#profileMessage').textContent='یک نام وارد کن.';return}state.name=v;save();$('#profileMessage').textContent='نام ذخیره شد.';render()};
+function status(s){return s==='pending'?'<span class="status pending">در انتظار بررسی</span>':s==='approved'?'<span class="status approved">تأیید آزمایشی</span>':'<span class="status rejected">رد شده</span>'}
+function render(){['#homeBalance','#walletBalance'].forEach(s=>$(s).textContent=fa(state.balance));$('#homeGems').textContent=fa(state.gems);$('#helloName').textContent=state.name;$('#profileName').textContent=state.name;$('#profileAvatar').textContent=(state.name[0]||'G').toUpperCase();$('#avatar')?.textContent;$('#profileBtn').textContent=(state.name[0]||'G').toUpperCase();$('#nameInput').value=state.name;$('#userId').textContent=state.uid;
+$('#requestList').innerHTML=state.requests.length?state.requests.map(r=>'<div class="request-row"><div class="row-icon">⇄</div><div class="row-main"><b>درخواست '+r.id+'</b><small>'+r.date+'</small>'+status(r.status)+'</div><div class="row-value">'+fa(r.amount)+' سکه</div></div>').join(''):'<div class="empty">هنوز درخواستی ثبت نکردی.</div>';
+$('#activityList').innerHTML=state.transactions.length?state.transactions.map(t=>'<div class="activity-row"><div class="row-icon">◷</div><div class="row-main"><b>'+t.title+'</b><small>'+t.date+'</small></div><div class="row-value">'+fa(t.amount)+' سکه</div></div>').join(''):'<div class="empty">هنوز تراکنشی ثبت نشده است.</div>';
+const pending=state.requests.filter(r=>r.status==='pending').length;$('#adminTotal').textContent=fa(state.requests.length);$('#adminPending').textContent=fa(pending);
+$('#adminList').innerHTML=state.requests.length?state.requests.map(r=>'<div class="request-row"><div class="row-icon">◈</div><div class="row-main"><b>'+r.id+'</b><small>'+r.date+'</small>'+status(r.status)+'</div><div class="row-value">'+fa(r.amount)+' سکه'+(r.status==='pending'?'<div class="admin-actions"><button data-approve="'+r.id+'">تأیید آزمایشی</button><button data-reject="'+r.id+'">رد</button></div>':'')+'</div></div>').join(''):'<div class="empty">درخواستی وجود ندارد.</div>';
+$$('[data-approve]').forEach(b=>b.onclick=()=>adminUpdate(b.dataset.approve,'approved'));$$('[data-reject]').forEach(b=>b.onclick=()=>adminUpdate(b.dataset.reject,'rejected'))}
+function adminUpdate(id,next){const r=state.requests.find(x=>x.id===id);if(!r||r.status!=='pending')return;if(next==='approved'){r.status='approved';state.balance+=r.amount;addTx('شارژ آزمایشی تأیید شد',r.amount,'credit')}else{r.status='rejected';addTx('درخواست شارژ رد شد',r.amount,'pending')}save();render()}
+render();
