@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],fa=n=>new Intl.NumberFormat('fa-IR').format(n);
 const KEY='nikto_mobile_v1';
+// NIKTO prototype: local-only demo data; never use this state for real balances or authorization.
 const fresh=()=>({name:'بازیکن',uid:'NK-'+Math.random().toString(10).slice(2,8),balance:500,gems:0,requests:[],transactions:[]});
 let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){state=fresh()}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
@@ -10,7 +11,7 @@ $('#menuBtn').onclick=()=>{$('.drawer').classList.add('open');$('#scrim').classL
 $('#profileBtn').onclick=()=>page('profile');$('#playBtn').onclick=()=>alert('اتصال به سرور بازی در این نسخه هنوز راه‌اندازی نشده است.');
 function addTx(title,amount,type='credit'){state.transactions.unshift({id:'TX-'+Date.now(),title,amount,type,date:date()});}
 function requestRecharge(amount){if(!Number.isInteger(amount)||amount<1||amount>100000){$('#walletMessage').textContent='مبلغ معتبر بین ۱ تا ۱۰۰٬۰۰۰ سکه وارد کن.';return}const id='NKR-'+Date.now().toString().slice(-8);state.requests.unshift({id,amount,status:'pending',date:date()});addTx('درخواست شارژ ثبت شد',amount,'pending');save();$('#walletMessage').textContent='درخواست آزمایشی '+id+' ثبت شد.';$('#customAmount').value='';render()}
-$$('[data-amount]').forEach(b=>b.onclick=()=>{$$('#amount-grid button')});$$('[data-amount]').forEach(b=>b.addEventListener('click',()=>{ $$('#amount-grid button');$('#customAmount').value=b.dataset.amount;$$('[data-amount]').forEach(x=>x.classList.toggle('selected',x===b));}));
+$$('[data-amount]').forEach(b=>b.addEventListener('click',()=>{ $$('#amount-grid button');$('#customAmount').value=b.dataset.amount;$$('[data-amount]').forEach(x=>x.classList.toggle('selected',x===b));}));
 $('#requestBtn').onclick=()=>requestRecharge(Number($('#customAmount').value));
 $('#saveName').onclick=()=>{const v=$('#nameInput').value.trim();if(!v){$('#profileMessage').textContent='یک نام وارد کن.';return}state.name=v;save();$('#profileMessage').textContent='نام ذخیره شد.';render()};
 function status(s){return s==='pending'?'<span class="status pending">در انتظار بررسی</span>':s==='approved'?'<span class="status approved">تأیید آزمایشی</span>':'<span class="status rejected">رد شده</span>'}
