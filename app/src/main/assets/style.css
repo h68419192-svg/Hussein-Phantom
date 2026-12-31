@@ -42,3 +42,28 @@ body{background:radial-gradient(ellipse at 82% 0%,#123b42 0,transparent 34%),rad
 .wallet-transaction div{flex:1;min-width:0}.wallet-transaction b{display:block;font-size:12px}.wallet-transaction small{display:block;font-size:9px;color:#8e9aaa;margin-top:5px}.wallet-transaction strong{font-size:12px;white-space:nowrap}.wallet-transaction .negative{color:#e5eaf0}.wallet-transaction .positive{color:#32e0c3}.wallet-transaction .reward{color:#ffd05c}
 .wallet-disclaimer{margin-top:15px;padding:11px 13px;border:1px solid #4b4634;border-radius:13px;background:#28271f;color:#d9c99c;font-size:9px;line-height:1.9}
 @media(max-width:380px){.wallet-balance{padding:19px 15px}.wallet-number{font-size:30px}.wallet-shortcuts{gap:8px}.wallet-shortcuts button{padding:10px}.center-item{width:58px;height:58px}}
+
+
+/* NIKTO 1.0.8 — cohesive product UI */
+:root{--surface:#172333;--surface-2:#1d2b3c;--line:#34495b;--mint:#20dfc7;--muted:#91a1b1}
+*{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;transition:transform .16s ease,filter .16s ease,background .16s ease}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid #35e7d4;outline-offset:3px}
+main{padding-top:18px}.page.show{animation:pageIn .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:230px;padding:27px 23px;border-radius:26px;box-shadow:0 18px 42px #0004}
+.hero h1{line-height:1.55;max-width:85%;font-size:clamp(22px,6vw,29px)}
+.hero p{line-height:2;max-width:82%}
+.section-title{margin-top:27px}.stat-card,.quick,.panel,.list-panel,.wallet-transaction,.wallet-shortcuts button{box-shadow:0 9px 24px #0002;transition:border-color .2s,transform .2s}
+.stat-card:hover,.quick:hover,.wallet-shortcuts button:hover{border-color:#3e9b9a;transform:translateY(-2px)}
+.stat-card{border-radius:20px;min-height:137px;padding:18px}.stat-icon{color:#55e8d5}
+.quick-grid{gap:11px}.quick{border-radius:18px;padding:14px 12px}.quick-icon{width:39px;height:39px}
+.arena-head{padding-bottom:14px}.arena-search{border-radius:17px;border-color:#3a4b5c;background:#182536;box-shadow:0 8px 20px #0002}.arena-shortcut{border-radius:17px;background:linear-gradient(145deg,#1d2b3b,#152231);border:1px solid #34485a}.arena-ticker{border-radius:17px}.arena-mode{border-radius:30px;padding:4px}.arena-feature-card{border-radius:24px;box-shadow:0 14px 32px #0005}.arena-feature-art{height:185px}.arena-feature-body{padding:16px}.arena-reward{border-radius:14px}
+.wallet-balance{border-radius:29px;min-height:220px}.wallet-number{font-variant-numeric:tabular-nums}.wallet-actions button{border-radius:15px}.wallet-transaction{border-radius:17px}.wallet-transaction:active{transform:scale(.99)}
+.panel,.list-panel{border-radius:20px}.panel input{border-radius:13px;min-height:46px}.primary,.secondary{min-height:44px;border-radius:14px}
+.bottom-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom));height:calc(76px + env(safe-area-inset-bottom));backdrop-filter:blur(20px)}.bottom-item{gap:3px}.bottom-item b{font-size:20px}.bottom-item small{font-size:9px}
+.toast{position:fixed;z-index:20;bottom:94px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;max-width:calc(100vw - 36px);padding:12px 17px;border:1px solid #3c7f7b;border-radius:14px;background:#142b31;color:#dffff9;font-size:11px;box-shadow:0 12px 35px #0008;transition:opacity .2s,transform .2s;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.detail-backdrop{position:fixed;z-index:30;inset:0;background:#050a10c9;backdrop-filter:blur(7px);display:flex;align-items:flex-end;justify-content:center;padding:15px}.detail-sheet{width:min(100%,520px);border:1px solid #3b5967;border-radius:26px 26px 20px 20px;background:linear-gradient(145deg,#1c2b3c,#111c2a);padding:20px;box-shadow:0 25px 70px #0009;animation:sheetIn .22s ease}.detail-sheet h2{margin:8px 0;font-size:20px}.detail-sheet p{color:#aab8c5;font-size:12px;line-height:2}.detail-close{float:left;border:0;border-radius:12px;width:36px;height:36px;background:#2a3a4a;color:#fff;font-size:21px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.detail-cell{padding:12px;border:1px solid #34495a;border-radius:13px;background:#172536}.detail-cell small{display:block;color:#91a1b1;font-size:9px}.detail-cell b{display:block;margin-top:5px;font-size:12px}.detail-note{font-size:10px!important;color:#d6c18d!important}
+@keyframes sheetIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){.detail-backdrop{align-items:center}.detail-sheet{border-radius:25px}}
