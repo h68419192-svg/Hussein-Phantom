@@ -20,11 +20,11 @@ let currentTournamentFilter='all',currentTournamentQuery='';
 function renderTournamentList(filter){currentTournamentFilter=filter;const list=tournaments.filter(t=>(filter==='all'||t.mode===filter)&&[t.name,t.map,t.id,t.label].join(' ').toLowerCase().includes(currentTournamentQuery));$('#tournamentList').innerHTML=list.slice(0,3).map(card).join('')||'<div class="empty">مسابقه‌ای با این جستجو پیدا نشد.</div>';$('#tournamentMore').innerHTML=list.slice(3).map(card).join('');bindJoins()}
 
 function bindJoins(){$$('[data-join]').forEach(b=>b.onclick=()=>{const id=b.dataset.join;if(state.joined.includes(id))state.joined=state.joined.filter(x=>x!==id);else state.joined.push(id);save();render()})}
-$('[data-filter]').forEach(b=>b.onclick=()=>{$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTournamentList(b.dataset.filter)});
+$$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTournamentList(b.dataset.filter)});
 $('#tournamentSearch').addEventListener('input',e=>{currentTournamentQuery=e.target.value.trim().toLowerCase();renderTournamentList(currentTournamentFilter)});
 $('#showAllTournaments').onclick=()=>{currentTournamentQuery='';$('#tournamentSearch').value='';renderTournamentList('all');$('#tournamentMore').innerHTML=tournaments.map(card).join('');bindJoins()};
-$('[data-arena-mode]').forEach(b=>b.onclick=()=>{$('[data-arena-mode]').forEach(x=>x.classList.toggle('active',x===b));const ticker=$('.arena-ticker b');if(ticker)ticker.textContent=b.dataset.arenaMode==='br'?'چالش هفتگی بتل رویال':'چالش هفتگی مولتی'});
-$('[data-arena-tab]').forEach(b=>b.onclick=()=>{const ticker=$('.arena-ticker b');if(ticker)ticker.textContent='اطلاع‌رسانی مسابقات NIKTO'});
+$$('[data-arena-mode]').forEach(b=>b.onclick=()=>{$$('[data-arena-mode]').forEach(x=>x.classList.toggle('active',x===b));const ticker=$('.arena-ticker b');if(ticker)ticker.textContent=b.dataset.arenaMode==='br'?'چالش هفتگی بتل رویال':'چالش هفتگی مولتی'});
+$$('[data-arena-tab]').forEach(b=>b.onclick=()=>{const ticker=$('.arena-ticker b');if(ticker)ticker.textContent='اطلاع‌رسانی مسابقات NIKTO'});
 $('#createTeam').onclick=()=>{const name=$('#teamName').value.trim();if(name.length<2){$('#teamMessage').textContent='نام تیم حداقل دو حرف باشد.';return}state.teams.push({id:'TEAM-'+Date.now().toString().slice(-6),name});save();$('#teamName').value='';$('#teamMessage').textContent='تیم به‌صورت آزمایشی ساخته شد.';render()};
 $('#saveProfile').onclick=()=>{const name=$('#nameInput').value.trim();if(!name){$('#profileMessage').textContent='نام نمایشی را وارد کن.';return}state.name=name;state.codmId=$('#codmId').value.trim();save();$('#profileMessage').textContent='پروفایل روی همین دستگاه ذخیره شد.';render()};
 render();
