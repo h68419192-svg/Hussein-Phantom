@@ -32,3 +32,14 @@ function showUidMessage(message){const el=$('#uidMessage');if(el)el.textContent=
 $('#copyUid').onclick=async()=>{try{await navigator.clipboard.writeText(state.uid);showUidMessage('UID کپی شد.')}catch(e){const input=document.createElement('textarea');input.value=state.uid;document.body.appendChild(input);input.select();try{document.execCommand('copy');showUidMessage('UID کپی شد.')}catch(err){showUidMessage('کپی خودکار ممکن نیست؛ UID را نگه دار و کپی کن.')}input.remove()}};
 $('#changeUid').onclick=()=>{state.uid=Array.from({length:19},()=>Math.floor(Math.random()*10)).join('');save();render();showUidMessage('UID جدید ساخته شد.')};
 $('#refreshUid').onclick=()=>{render();showUidMessage('اطلاعات UID به‌روزرسانی شد.')};
+
+/* Wallet demo controls: virtual, non-cashable credits only */
+$('#walletAdd').onclick=()=>alert('این نسخه فقط پیش‌نمایش کیف پول است؛ افزایش اعتبار واقعی فعال نیست.');
+$('#walletHistory').onclick=()=>$('#walletTransactions').scrollIntoView({behavior:'smooth',block:'center'});
+$('#giftCodeBtn').onclick=()=>alert('بخش کد هدیه در نسخه آزمایشی هنوز فعال نیست.');
+$('#myCardsBtn').onclick=()=>alert('کارت‌های پرداخت در این نسخه پشتیبانی نمی‌شوند.');
+$$('[data-wallet-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+  $$('[data-wallet-filter]').forEach(x=>x.classList.toggle('active',x===btn));
+  const mode=btn.dataset.walletFilter;
+  $$('.wallet-transaction').forEach((row,i)=>row.style.display=mode==='all'||(mode==='in'&&i===1)||(mode==='out'&&i===0)||(mode==='reward'&&i===2)?'flex':'none');
+}));
