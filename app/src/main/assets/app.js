@@ -7,7 +7,7 @@ const tournaments=[
 {id:'NK-104',name:'چالش آخر هفته',mode:'solo',label:'تک‌نفره',map:'Nuketown',date:'دوشنبه • ۱۷:۰۰',slots:48,joined:30,desc:'یک رقابت دوستانه برای محک‌زدن مهارت‌ها.'}
 ];
 const fresh=()=>({name:'بازیکن',uid:Array.from({length:19},()=>Math.floor(Math.random()*10)).join(''),codmId:'',joined:[],teams:[]});
-let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){state=fresh()}if(!/^\\d{19}$/.test(String(state.uid||''))){state.uid=Array.from({length:19},()=>Math.floor(Math.random()*10)).join('');localStorage.setItem(KEY,JSON.stringify(state))}
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){state=fresh()}if(!/^\d{19}$/.test(String(state.uid||''))){state.uid=Array.from({length:19},()=>Math.floor(Math.random()*10)).join('');localStorage.setItem(KEY,JSON.stringify(state))}
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function page(id){$$('.page').forEach(p=>p.classList.toggle('show',p.id===id));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('.drawer').classList.remove('open');$('#scrim').classList.remove('show');window.scrollTo(0,0);render()}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
