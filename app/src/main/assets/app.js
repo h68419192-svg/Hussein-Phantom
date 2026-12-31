@@ -21,6 +21,7 @@ function renderTournamentList(filter){currentTournamentFilter=filter;const list=
 
 function bindJoins(){$$('[data-join]').forEach(b=>b.onclick=()=>{const id=b.dataset.join;if(state.joined.includes(id))state.joined=state.joined.filter(x=>x!==id);else state.joined.push(id);save();render()})}
 $$('[data-filter]').forEach(b=>b.onclick=()=>{$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderTournamentList(b.dataset.filter)});
+$('#searchFilter').onclick=()=>document.querySelector('.arena-filters').scrollIntoView({behavior:'smooth',block:'center'});
 $('#tournamentSearch').addEventListener('input',e=>{currentTournamentQuery=e.target.value.trim().toLowerCase();renderTournamentList(currentTournamentFilter)});
 $('#showAllTournaments').onclick=()=>{currentTournamentQuery='';$('#tournamentSearch').value='';renderTournamentList('all');$('#tournamentMore').innerHTML=tournaments.map(card).join('');bindJoins()};
 $$('[data-arena-mode]').forEach(b=>b.onclick=()=>{$$('[data-arena-mode]').forEach(x=>x.classList.toggle('active',x===b));const ticker=$('.arena-ticker b');if(ticker)ticker.textContent=b.dataset.arenaMode==='br'?'چالش هفتگی بتل رویال':'چالش هفتگی مولتی'});
