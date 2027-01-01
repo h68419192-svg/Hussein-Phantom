@@ -49,7 +49,7 @@ jobs:
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NIKTO-Android-APK-v1.0.8
+          name: NIKTO-Android-APK-v1.0.9
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
@@ -57,9 +57,9 @@ jobs:
       - name: Publish public GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.8
-          name: NIKTO v1.0.8
-          body: "بازطراحی رابط کاربری، جزئیات مسابقات و بهبود تجربه کاربری"
+          tag_name: v1.0.9
+          name: NIKTO v1.0.9
+          body: "تم آبی-بنفش و حالت انتخاب‌شده آبی برای گزینه‌ها"
           files: app/build/outputs/apk/debug/app-debug.apk
           overwrite_files: true
           fail_on_unmatched_files: true
