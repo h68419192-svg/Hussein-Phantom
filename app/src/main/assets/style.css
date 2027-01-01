@@ -67,3 +67,57 @@ main{padding-top:18px}.page.show{animation:pageIn .28s cubic-bezier(.2,.7,.2,1)}
 .detail-backdrop{position:fixed;z-index:30;inset:0;background:#050a10c9;backdrop-filter:blur(7px);display:flex;align-items:flex-end;justify-content:center;padding:15px}.detail-sheet{width:min(100%,520px);border:1px solid #3b5967;border-radius:26px 26px 20px 20px;background:linear-gradient(145deg,#1c2b3c,#111c2a);padding:20px;box-shadow:0 25px 70px #0009;animation:sheetIn .22s ease}.detail-sheet h2{margin:8px 0;font-size:20px}.detail-sheet p{color:#aab8c5;font-size:12px;line-height:2}.detail-close{float:left;border:0;border-radius:12px;width:36px;height:36px;background:#2a3a4a;color:#fff;font-size:21px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.detail-cell{padding:12px;border:1px solid #34495a;border-radius:13px;background:#172536}.detail-cell small{display:block;color:#91a1b1;font-size:9px}.detail-cell b{display:block;margin-top:5px;font-size:12px}.detail-note{font-size:10px!important;color:#d6c18d!important}
 @keyframes sheetIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(min-width:700px){.detail-backdrop{align-items:center}.detail-sheet{border-radius:25px}}
+
+
+/* NIKTO 1.0.9 — blue / purple theme and persistent selected states */
+:root{color-scheme:dark;--accent-blue:#3987ff;--accent-blue-2:#245fe8;--accent-purple:#8657e8;--accent-line:#4166ad}
+body{background:radial-gradient(ellipse at 82% 0%,#38246f 0,transparent 36%),radial-gradient(ellipse at 5% 48%,#102d62 0,transparent 40%),#080b18;color:#f5f6ff}
+.topbar{background:#0d1225ed;border-bottom-color:#29365d}
+.drawer{background:linear-gradient(160deg,#171b38,#10172c)}
+.nav.active{background:linear-gradient(110deg,#245fe8,#6744bd);color:#fff;box-shadow:0 5px 18px #315fe844}
+.logo,.avatar,.profile-avatar{background:linear-gradient(140deg,#3987ff,#8657e8);color:#fff;box-shadow:0 5px 22px #5968ff44}
+.hero{background:linear-gradient(125deg,#172b60,#29265e 55%,#50317e);border-color:#526bd866}
+.hero-glow{background:#8c78ff2b}
+.eyebrow{color:#a9c5ff}
+.primary,.wallet-add{background:linear-gradient(110deg,#3987ff,#8055e8);color:#fff;box-shadow:0 7px 22px #496bff44}
+.secondary{border-color:#5269a7;background:#1a2343;color:#d9e3ff}
+.stat-card,.panel,.list-panel,.tournament-card,.wallet-transaction{background:linear-gradient(145deg,#1b2544,#131a31);border-color:#303f68}
+.stat-icon{color:#91aaff}
+.quick{background:#151e3b;border-color:#2b3963}
+.purple{background:#34245f;color:#cdbaff}.blue{background:#193b70;color:#9cc8ff}.pink{background:#43265d;color:#e5b4ff}
+.pill,.mode-tag{background:#29265a;color:#cbbaff}
+.bottom-nav{background:#101831f5;border-top-color:#344777;box-shadow:0 -8px 30px #0006}
+.bottom-item{color:#8e9abb}
+.bottom-item.active{color:#69a5ff}
+.bottom-item.active b{filter:drop-shadow(0 0 8px #3987ff)}
+.center-item{border-color:#4389ff;background:linear-gradient(145deg,#283d75,#302451);color:#fff;box-shadow:0 0 0 5px #0e1728,0 0 22px #536dff66}
+.filter.active,.arena-chip.active,.arena-mode-btn.active,.wallet-filters button.active{background:linear-gradient(110deg,#2879f5,#7650df);border-color:#5791ff;color:#fff;box-shadow:0 4px 14px #315fe855}
+.arena-mark{background:linear-gradient(145deg,#3987ff,#8055e8);color:#fff;box-shadow:0 0 20px #536dff55}
+.arena-wallet{border-color:#568bff;background:linear-gradient(110deg,#3987ff,#8055e8);color:#fff}
+.arena-search{border-color:#3a4b78;background:linear-gradient(110deg,#1c294b,#1a203a)}
+.arena-shortcut span{background:linear-gradient(145deg,#3987ff,#8055e8);color:#fff;box-shadow:0 5px 0 #283e8a,0 0 20px #536dff44}
+.arena-mode{background:#121a32;border-color:#303e69}
+.arena-feature-card{border-color:#5268ad;background:linear-gradient(160deg,#202c52,#171b35 65%,#30234f)}
+.arena-feature-art{background:radial-gradient(ellipse at 50% 70%,#57428f 0,transparent 40%),linear-gradient(135deg,#182b57,#171927 58%,#382653)}
+.arena-feature-art:before{color:#9baaff12;text-shadow:0 0 20px #536dff33}
+.arena-feature-art .feature-tag{background:#6748bd;color:#fff}
+.arena-section-heading h2 i{background:#4389ff}
+.wallet-balance{border-color:#465a9b;background:radial-gradient(ellipse at 90% 10%,#5140a066,transparent 48%),linear-gradient(145deg,#26345e,#1b2445 62%,#25214c)}
+.wallet-add{background:linear-gradient(110deg,#3987ff,#8055e8)}
+.wallet-shortcuts button{border-color:#344777;background:linear-gradient(145deg,#1d2949,#151d37)}
+.wallet-shortcuts button span{background:#243d77;color:#9fc2ff}
+.wallet-transaction-icon.plus{background:#263b73;color:#91baff}
+.wallet-transaction-icon.game{background:#30275a;color:#d4c2ff}
+.wallet-disclaimer{border-color:#4b4775;background:#252344;color:#d5c9ff}
+.panel input{background:#101831;border-color:#354777}
+.panel input:focus{border-color:#5791ff}
+.row-icon{background:#29265a;color:#b9c5ff}
+.uid-card{background:linear-gradient(110deg,#202b50aa,#1b254588)}
+.uid-level small,.uid-message{color:#8eb4ff}
+.uid-actions button+button{background:#233b70;color:#a8caff}
+.toast{border-color:#536fc0;background:#18264b;color:#e3eaff}
+.detail-backdrop{background:#050817d9}
+.detail-sheet{border-color:#465b9c;background:linear-gradient(145deg,#202b50,#111a34)}
+.detail-close,.detail-cell{background:#202d52;border-color:#3b4e80}
+.detail-cell small{color:#a3b2d8}
+button:focus-visible,input:focus-visible{outline-color:#5791ff}
