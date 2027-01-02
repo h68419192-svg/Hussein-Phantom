@@ -5,7 +5,29 @@
 <meta name="theme-color" content="#0a111b"><meta name="description" content="NIKTO؛ پلتفرم رقابتی بازیکنان"><title>NIKTO</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
+<div id="authGate" class="auth-gate">
+  <section class="auth-card">
+    <div class="auth-logo">N</div>
+    <span class="eyebrow">NIKTO ACCOUNT</span>
+    <h1 id="authTitle">ورود به NIKTO</h1>
+    <p id="authHint">برای ذخیره دائمی شناسه و اطلاعات حساب وارد شو.</p>
+    <form id="authForm">
+      <label class="auth-label">ایمیل
+        <input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com">
+      </label>
+      <label class="auth-label" id="authNameWrap" hidden>نام نمایشی
+        <input id="authName" type="text" maxlength="24" autocomplete="nickname" placeholder="نام داخل برنامه">
+      </label>
+      <label class="auth-label">رمز عبور
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="حداقل ۸ کاراکتر">
+      </label>
+      <button class="primary full" id="authSubmit" type="submit">ورود</button>
+    </form>
+    <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+    <button id="authSwitch" class="auth-switch" type="button">حساب نداری؟ ثبت‌نام کن</button>
+  </section>
+</div>
+<div class="app auth-locked">
 <header class="topbar"><button class="icon-btn" id="menuBtn" aria-label="منو">☰</button><div class="brand"><div class="logo">N<span>✦</span></div><div><b>NIKTO</b><small>پلتفرم رقابتی بازی</small></div></div><button class="avatar" id="profileBtn">N</button></header>
 <aside class="drawer" id="drawer"><div class="drawer-head"><div class="logo">N<span>✦</span></div><b>NIKTO</b><button id="closeDrawer">×</button></div><button class="nav active" data-page="home">⌂　 خانه</button><button class="nav" data-page="tournaments">♛　 مسابقات</button><button class="nav" data-page="teams">♙　 تیم‌ها</button><button class="nav" data-page="leaderboard">▤　 رتبه‌بندی</button><button class="nav" data-page="notifications">♧　 اعلان‌ها</button><button class="nav" data-page="profile">⚙　 پروفایل</button><button class="nav" data-page="admin">▣　 پنل مدیریت</button><p class="drawer-note">NIKTO • نسخه اولیه</p></aside><div class="scrim" id="scrim"></div>
 <main>
@@ -52,8 +74,8 @@
 <section class="page" id="teams"><div class="page-heading"><div><span class="eyebrow">هم‌تیمی‌ها</span><h1>تیم‌های من</h1></div></div><div class="panel"><h2>ساخت تیم جدید</h2><p class="muted">یک نام برای تیم خود انتخاب کن. دعوت بازیکنان در نسخه آنلاین اضافه می‌شود.</p><label class="field-label" for="teamName">نام تیم</label><input id="teamName" maxlength="24" placeholder="نام تیم را وارد کن"><button class="primary full" id="createTeam">ساخت تیم</button><div id="teamMessage" class="message"></div></div><div class="section-title"><h2>تیم‌های ساخته‌شده</h2></div><div id="teamList" class="list-panel"></div></section>
 <section class="page" id="leaderboard"><div class="page-heading"><div><span class="eyebrow">بازیکنان برتر</span><h1>رتبه‌بندی</h1></div></div><div class="list-panel" id="leaderboardList"></div></section>
 <section class="page" id="notifications"><div class="page-heading"><div><span class="eyebrow">به‌روزرسانی‌ها</span><h1>اعلان‌ها</h1></div></div><div class="list-panel"><div class="activity-row"><div class="row-icon">✦</div><div class="row-main"><b>به NIKTO خوش آمدی</b><small>نسخه اولیه پلتفرم آماده آزمایش است.</small></div></div><div class="activity-row"><div class="row-icon">♛</div><div class="row-main"><b>مسابقات نمونه اضافه شدند</b><small>برای مشاهده جزئیات به بخش مسابقات برو.</small></div></div></div></section>
-<section class="page" id="profile"><div class="page-heading"><div><span class="eyebrow">حساب بازیکن</span><h1>پروفایل</h1></div></div><div class="panel profile-panel"><div class="profile-avatar" id="profileAvatar">N</div><h2 id="profileName">بازیکن</h2><div class="uid-card"><div class="uid-level"><small>LV</small><b>450</b></div><div class="uid-value"><small>UID</small><strong id="userId"></strong><button class="uid-copy" id="copyUid" aria-label="کپی UID">▢</button></div></div><div class="uid-actions"><button id="changeUid" class="uid-change">UID تغییر <span>⇄</span></button><button id="refreshUid" class="uid-refresh">رفرش <span>⟳</span></button></div><div id="uidMessage" class="uid-message" aria-live="polite"></div><label class="field-label" for="nameInput">نام نمایشی</label><input id="nameInput" maxlength="20" placeholder="نام بازیکن"><label class="field-label" for="codmId">شناسه بازیکن CODM</label><input id="codmId" maxlength="32" placeholder="شناسه داخل بازی"><button class="primary full" id="saveProfile">ذخیره پروفایل</button><div id="profileMessage" class="message"></div></div></section>
+<section class="page" id="profile"><div class="page-heading"><div><span class="eyebrow">حساب بازیکن</span><h1>پروفایل</h1></div></div><div class="panel profile-panel"><div class="profile-avatar" id="profileAvatar">N</div><h2 id="profileName">بازیکن</h2><div class="uid-card"><div class="uid-level"><small>LV</small><b>450</b></div><div class="uid-value"><small>ACCOUNT UID</small><strong id="userId">---</strong><button class="uid-copy" id="copyUid" aria-label="کپی شناسه حساب">▢</button></div></div><div class="uid-game-row"><small>UID بازی</small><strong id="gameUid">---</strong></div><div class="uid-actions"><button id="refreshUid" class="uid-refresh">به‌روزرسانی شناسه <span>⟳</span></button></div><div id="uidMessage" class="uid-message" aria-live="polite"></div><label class="field-label" for="nameInput">نام نمایشی</label><input id="nameInput" maxlength="20" placeholder="نام بازیکن"><label class="field-label" for="codmId">شناسه بازیکن CODM</label><input id="codmId" maxlength="32" placeholder="شناسه داخل بازی"><button class="primary full" id="saveProfile">ذخیره پروفایل</button><button class="secondary full" id="logoutBtn">خروج از حساب</button><div id="profileMessage" class="message"></div></div></section>
 <section class="page" id="admin"><div class="page-heading"><div><span class="eyebrow">مدیریت سامانه</span><h1>پنل مدیریت</h1></div><span class="pill">پیش‌نمایش</span></div><div class="notice warning">این صفحه هنوز به احراز هویت مالک و مجوزهای سمت سرور متصل نیست. هیچ حسابی در این نسخه مالک واقعی محسوب نمی‌شود.</div><div class="admin-summary"><div><small>تعداد مسابقات</small><b id="adminTournaments">۰</b></div><div><small>ثبت‌نام‌های آزمایشی</small><b id="adminJoins">۰</b></div></div><div class="panel"><h2>راهنمای راه‌اندازی مالک</h2><p class="muted">برای فعال‌کردن مالک اصلی باید احراز هویت و نقش owner در پایگاه داده سرور تنظیم شود. نقش مالک با نام نمایشی یا تنظیمات گوشی قابل تعیین نیست.</p></div></section>
 <footer>NIKTO <span>•</span> نسخه بازطراحی‌شده</footer><div id="toast" class="toast" role="status" aria-live="polite"></div></main>
 <nav class="bottom-nav"><button class="bottom-item active" data-page="home"><b>⌂</b><small>خانه</small></button><button class="bottom-item" data-page="wallet"><b>▣</b><small>کیف پول</small></button><button class="bottom-item center-item" data-page="tournaments"><b>🏆</b><small>مسابقات</small></button><button class="bottom-item" data-page="teams"><b>♙</b><small>تیم‌ها</small></button><button class="bottom-item" data-page="profile"><b>⚙</b><small>پروفایل</small></button></nav>
-</div><script src="app.js"></script></body></html>
+</div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script src="app.js"></script></body></html>
